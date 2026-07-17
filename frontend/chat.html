@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EscalateAI – Live Chat</title>
+  <meta name="description" content="EscalateAI Live Chat: Real-time AI frustration and urgency detection — instant escalation to human agents."/>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ══════════════════════════════════════
+       LIVE CHAT — Emerald Intelligence Theme
+    ══════════════════════════════════════ */
+    :root {
+      --accent-primary:   #00d68f;
+      --accent-secondary: #00b8e6;
+      --accent-glow:      rgba(0, 214, 143, 0.14);
+      --accent-glow-purple: rgba(0, 184, 230, 0.18);
+      --bg-primary:   #010d0a;
+      --bg-secondary: #00150f;
+      --bg-card:      rgba(0, 28, 20, 0.75);
+      --bg-card-hover:rgba(0, 40, 28, 0.90);
+      --border-subtle: rgba(0, 214, 143, 0.09);
+      --border-accent: rgba(0, 214, 143, 0.28);
+      --border-glow:   rgba(0, 214, 143, 0.55);
+      --text-accent:  #00d68f;
+      --grad-primary: linear-gradient(135deg, #00d68f 0%, #00b8e6 100%);
+      --grad-bg: radial-gradient(ellipse at 15% 20%, rgba(0,214,143,0.09) 0%, transparent 50%),
+                 radial-gradient(ellipse at 85% 80%, rgba(0,184,230,0.08) 0%, transparent 50%),
+                 #010d0a;
+      --shadow-accent: 0 0 24px rgba(0,214,143,0.20);
+      --shadow-glow:   0 0 40px rgba(0,214,143,0.14);
+    }
+    body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,214,143,0.28); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,214,143,0.48); }
+    .gradient-text {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav {
+      background: rgba(1,13,10,0.90);
+      border-bottom: 1px solid rgba(0,214,143,0.11);
+    }
+    .nav-logo-chat {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#00d68f,#00b8e6);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 18px rgba(0,214,143,0.42);
+    }
+    .nav-link:hover { background: rgba(0,214,143,0.09); }
+    .nav-link.active { background: rgba(0,214,143,0.13); color: #00d68f; }
+    .btn-primary { background: var(--grad-primary); box-shadow: 0 4px 20px rgba(0,214,143,0.32); }
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(0,214,143,0.50); }
+    .btn-ghost { border-color: rgba(0,214,143,0.32); color: #00d68f; }
+    .btn-ghost:hover { background: rgba(0,214,143,0.09); }
+    .conv-item.active { background: rgba(0,214,143,0.07); border-color: rgba(0,214,143,0.22); }
+    .quick-msg-btn:hover { background: rgba(0,214,143,0.07); border-color: rgba(0,214,143,0.22); color: var(--text-primary); }
+    .live-dot { background: #00d68f; }
+    .live-indicator { color: #00d68f; }
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr 320px;
+      height: calc(100vh - 64px);
+      margin-top: 64px;
+    }
+
+    @media (max-width: 1100px) {
+      .chat-layout { grid-template-columns: 1fr; }
+      .chat-sidebar-left, .chat-sidebar-right { display: none; }
+    }
+
+    /* ── Left: Conversation list ── */
+    .chat-sidebar-left {
+      border-right: 1px solid var(--border-subtle);
+      background: rgba(2, 11, 24, 0.8);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-sidebar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .conv-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .conv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      border: 1px solid transparent;
+      margin-bottom: 4px;
+    }
+
+    .conv-item:hover { background: rgba(255,255,255,0.04); }
+    .conv-item.active {
+      background: rgba(0,212,255,0.06);
+      border-color: rgba(0,212,255,0.2);
+    }
+
+    .conv-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .conv-name { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+    .conv-time { font-size: 0.7rem; color: var(--text-muted); }
+    .conv-preview { font-size: 0.78rem; color: var(--text-secondary); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 260px; }
+
+    .conv-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .conv-status.Active { background: rgba(0,212,255,0.1); color: var(--accent-primary); }
+    .conv-status.Escalated { background: rgba(255,68,102,0.15); color: var(--danger); }
+    .conv-status.Resolved { background: rgba(0,229,160,0.1); color: var(--success); }
+
+    /* ── Center: Chat ── */
+    .chat-main {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-primary);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(2, 11, 24, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-customer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .customer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .customer-name { font-size: 0.95rem; font-weight: 700; }
+    .customer-meta { font-size: 0.75rem; color: var(--text-secondary); }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message-bubble {
+      display: flex;
+      gap: 10px;
+      max-width: 75%;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .message-bubble.customer { align-self: flex-end; flex-direction: row-reverse; }
+    .message-bubble.agent { align-self: flex-start; }
+    .message-bubble.system { align-self: center; max-width: 100%; }
+
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .msg-avatar.customer { background: var(--grad-primary); }
+    .msg-avatar.agent { background: rgba(0,229,160,0.2); border: 1px solid rgba(0,229,160,0.3); }
+
+    .msg-content { display: flex; flex-direction: column; gap: 4px; }
+
+    .msg-text {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .message-bubble.customer .msg-text {
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(123,47,255,0.15));
+      border: 1px solid rgba(0,212,255,0.2);
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-bubble.agent .msg-text {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 4px;
+    }
+
+    .message-bubble.system .msg-text {
+      background: rgba(255,68,102,0.08);
+      border: 1px solid rgba(255,68,102,0.2);
+      border-radius: 12px;
+      color: var(--danger);
+      font-size: 0.82rem;
+      padding: 10px 16px;
+      text-align: center;
+    }
+
+    .message-bubble.system.success .msg-text {
+      background: rgba(0,229,160,0.08);
+      border-color: rgba(0,229,160,0.2);
+      color: var(--success);
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .msg-time { font-size: 0.68rem; color: var(--text-muted); }
+
+    /* AI Analysis inline badge */
+    .msg-ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .chat-input-area {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(2,11,24,0.9);
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .chat-textarea {
+      flex: 1;
+      padding: 12px 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      resize: none;
+      outline: none;
+      transition: all var(--transition-fast);
+      max-height: 120px;
+      min-height: 48px;
+    }
+
+    .chat-textarea:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .send-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--grad-primary);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all var(--transition-med);
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover { transform: scale(1.05); box-shadow: var(--shadow-accent); }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-height: 24px;
+    }
+
+    .typing-dots span {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      animation: blink 1.2s ease-in-out infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* ── Right: AI Analysis Panel ── */
+    .chat-sidebar-right {
+      border-left: 1px solid var(--border-subtle);
+      background: rgba(4, 20, 44, 0.7);
+      padding: 20px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .analysis-panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .analysis-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: all var(--transition-med);
+    }
+
+    .emotion-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .emotion-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .emotion-label { font-size: 1rem; font-weight: 700; }
+    .emotion-sublabel { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .escalation-alert {
+      background: rgba(255,68,102,0.1);
+      border: 1px solid rgba(255,68,102,0.3);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .escalation-alert .icon { font-size: 1.2rem; flex-shrink: 0; }
+    .escalation-alert-title { font-size: 0.85rem; font-weight: 700; color: var(--danger); }
+    .escalation-alert-desc { font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px; }
+
+    .escalation-calm {
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .feature-key { color: var(--text-secondary); }
+    .feature-val { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+
+    /* Quick test messages */
+    .quick-msgs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-msg-btn {
+      text-align: left;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: 'Inter', sans-serif;
+    }
+    .quick-msg-btn:hover {
+      background: rgba(0,212,255,0.06);
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <div class="nav-logo-chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="3" fill="white"/>
+            <path d="M12 5C12 5 9 8 9 12C9 16 12 19 12 19" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 5C12 5 15 8 15 12C15 16 12 19 12 19" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="5" cy="12" r="1.5" fill="rgba(255,255,255,0.7)"/>
+            <circle cx="19" cy="12" r="1.5" fill="rgba(255,255,255,0.7)"/>
+            <line x1="6.5" y1="12" x2="9" y2="12" stroke="white" stroke-width="1.2"/>
+            <line x1="15" y1="12" x2="17.5" y2="12" stroke="white" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <span class="nav-title" style="background:linear-gradient(90deg,#00d68f,#00b8e6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;font-weight:800;">EscalateAI</span>
+          <span class="nav-subtitle" style="color:rgba(0,214,143,0.65);">Live Chat</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/chat" class="nav-link active">Live Chat</a>
+        <a href="/demo" class="nav-link">Demo</a>
+        <a href="/analytics" class="nav-link">Analytics</a>
+        <a href="/admin" class="nav-link" id="adminNavLink">Admin</a>
+        <a href="/agent" class="nav-link">Agent</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          AI Active
+        </div>
+        <a href="/login" class="btn btn-sm btn-ghost" style="font-size:0.78rem;">Sign In</a>
+        <a href="/signup" class="btn btn-sm btn-primary" style="font-size:0.78rem;">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="chat-layout">
+    <!-- Left sidebar: Conversations -->
+    <div class="chat-sidebar-left">
+      <div class="chat-sidebar-header">
+        <div>
+          <div class="chat-sidebar-title">Conversations</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;" id="convCount">Loading...</div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="startNewChat()">+ New</button>
+      </div>
+      <div class="conv-list" id="convList">
+        <div class="empty-state" style="padding:32px 16px;">
+          <div class="spinner"></div>
+          <p style="margin-top:12px; font-size:0.8rem;">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Chat window -->
+    <div class="chat-main">
+      <div class="chat-header" id="chatHeader">
+        <div class="chat-customer-info">
+          <div class="customer-avatar" id="chatAvatar">👤</div>
+          <div>
+            <div class="customer-name" id="chatCustomerName">Select a conversation</div>
+            <div class="customer-meta" id="chatCustomerMeta">Choose from the left panel or start a new chat</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="conv-status" id="chatStatus" style="display:none;"></span>
+          <button class="btn btn-sm btn-ghost" id="resolveBtn" onclick="resolveChat()" style="display:none;">✓ Resolve</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div style="text-align:center; padding:60px 20px; color:var(--text-muted);">
+          <div style="font-size:3rem; margin-bottom:16px;">💬</div>
+          <h3 style="color:var(--text-secondary); margin-bottom:8px;">No Chat Selected</h3>
+          <p style="font-size:0.85rem;">Select a conversation from the sidebar or start a new one</p>
+          <button class="btn btn-primary btn-sm" onclick="startNewChat()" style="margin-top:20px;">
+            Start New Chat
+          </button>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="typing-indicator" id="typingIndicator">
+          <span id="typingText"></span>
+        </div>
+        <div class="chat-input-row">
+          <textarea
+            id="chatInput"
+            class="chat-textarea"
+            placeholder="Type a message... (Enter to send)"
+            rows="1"
+            onkeydown="handleInputKey(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right sidebar: AI Analysis -->
+    <div class="chat-sidebar-right">
+      <div class="analysis-panel-title">🧠 AI Analysis</div>
+
+      <!-- Current emotion -->
+      <div class="analysis-card" id="emotionCard">
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px; font-weight:600; letter-spacing:0.06em;">CURRENT EMOTION</div>
+        <div class="emotion-display">
+          <div class="emotion-icon" id="emotionIcon" style="background:rgba(136,146,176,0.15);">😐</div>
+          <div>
+            <div class="emotion-label" id="emotionLabel">Waiting...</div>
+            <div class="emotion-sublabel" id="emotionSublabel">Send a message to analyze</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frustration meter -->
+      <div class="analysis-card">
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px; font-weight:600; letter-spacing:0.06em;">FRUSTRATION LEVEL</div>
+        <div class="meter-container">
+          <div class="meter-label">
+            <span id="frustLabel">–</span>
+            <span id="frustScore">–</span>
+          </div>
+          <div class="meter-bar">
+            <div class="meter-fill low" id="frustMeter" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="meter-container" style="margin-top:16px;">
+          <div class="meter-label">
+            <span style="color:var(--text-secondary);">Urgency</span>
+            <span id="urgScore">–</span>
+          </div>
+          <div class="meter-bar">
+            <div class="meter-fill low" id="urgMeter" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escalation decision -->
+      <div id="escalationPanel">
+        <div class="analysis-panel-title">⚡ ESCALATION</div>
+        <div class="escalation-calm" id="calmPanel">
+          <span style="font-size:1.2rem;">✅</span>
+          <div>
+            <div style="font-size:0.85rem; font-weight:700; color:var(--success);">No Escalation Needed</div>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">Customer is calm</div>
+          </div>
+        </div>
+        <div class="escalation-alert" id="alertPanel" style="display:none;">
+          <span class="icon">🚨</span>
+          <div>
+            <div class="escalation-alert-title" id="alertTitle">Escalation Required</div>
+            <div class="escalation-alert-desc" id="alertDesc">–</div>
+            <div id="alertPriority" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="analysis-card" id="featuresCard" style="display:none;">
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px; font-weight:600; letter-spacing:0.06em;">DETECTED FEATURES</div>
+        <div class="feature-list" id="featureList"></div>
+      </div>
+
+      <!-- Quick test messages -->
+      <div>
+        <div class="analysis-panel-title" style="margin-bottom:10px;">💬 QUICK TEST MESSAGES</div>
+        <div class="quick-msgs">
+          <button class="quick-msg-btn" onclick="setQuickMsg(this.textContent)">This is the third time I'm contacting support!</button>
+          <button class="quick-msg-btn" onclick="setQuickMsg(this.textContent)">I've been waiting for 2 hours, this is unacceptable!</button>
+          <button class="quick-msg-btn" onclick="setQuickMsg(this.textContent)">Please respond ASAP, my account is locked!</button>
+          <button class="quick-msg-btn" onclick="setQuickMsg(this.textContent)">Thanks for the quick response, much appreciated!</button>
+          <button class="quick-msg-btn" onclick="setQuickMsg(this.textContent)">This is ridiculous! I will cancel my subscription!</button>
+          <button class="quick-msg-btn" onclick="setQuickMsg(this.textContent)">Could you please tell me when my order arrives?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Chat Modal -->
+  <div class="modal-overlay" id="newChatModal">
+    <div class="modal">
+      <h3 style="margin-bottom:6px;">Start New Chat</h3>
+      <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:24px;">Enter customer details to begin a new conversation</p>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="input-group">
+          <label class="input-label">Customer Name</label>
+          <input id="newChatName" type="text" class="input-field" placeholder="e.g. Priya Sharma" value="Demo Customer"/>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Category</label>
+          <select id="newChatCategory" class="input-field">
+            <option value="General">General</option>
+            <option value="Technical">Technical</option>
+            <option value="Billing">Billing</option>
+            <option value="Account">Account</option>
+            <option value="Product">Product</option>
+            <option value="Order">Order</option>
+            <option value="Support">Support</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <button class="btn btn-ghost" style="flex:1;" onclick="closeNewChatModal()">Cancel</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="createNewConversation()">Start Chat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const API = '';
+    let currentConvId = null;
+    let token = localStorage.getItem('token');
+
+    function getAuthHeaders() {
+      return token ? { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
+    }
+
+    // ── Load conversations ──────────────────────────────────────
+    async function loadConversations() {
+      try {
+        const res = await fetch(`${API}/api/conversations`, { headers: getAuthHeaders() });
+        const convs = await res.json();
+        renderConvList(convs);
+        document.getElementById('convCount').textContent = `${convs.length} conversations`;
+      } catch {
+        document.getElementById('convCount').textContent = 'Failed to load';
+      }
+    }
+
+    function renderConvList(convs) {
+      const list = document.getElementById('convList');
+      if (!convs.length) {
+        list.innerHTML = `<div class="empty-state" style="padding:32px 16px;"><div class="icon">💬</div><p>No conversations yet</p></div>`;
+        return;
+      }
+      list.innerHTML = convs.map(c => {
+        const lastMsg = c.messages?.[c.messages.length - 1];
+        const preview = lastMsg?.text ? lastMsg.text.substring(0, 60) + (lastMsg.text.length > 60 ? '…' : '') : 'No messages yet';
+        const time = lastMsg?.timestamp ? new Date(lastMsg.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '';
+        return `
+          <div class="conv-item ${currentConvId === c.conversation_id ? 'active' : ''}" onclick="openConversation('${c.conversation_id}', '${c.customer_name}', '${c.status}', '${c.category}')">
+            <div class="conv-item-top">
+              <span class="conv-name">${c.customer_name}</span>
+              <span class="conv-time">${time}</span>
+            </div>
+            <span class="conv-preview">${preview}</span>
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <span class="conv-status ${c.status}">${c.status}</span>
+              <span style="font-size:0.68rem; color:var(--text-muted);">${c.category}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── Open conversation ───────────────────────────────────────
+    async function openConversation(convId, name, status, category) {
+      currentConvId = convId;
+      document.getElementById('chatCustomerName').textContent = name;
+      document.getElementById('chatCustomerMeta').textContent = `${category} · ${convId}`;
+      document.getElementById('chatAvatar').textContent = name.charAt(0).toUpperCase();
+
+      const statusEl = document.getElementById('chatStatus');
+      statusEl.textContent = status;
+      statusEl.className = `conv-status ${status}`;
+      statusEl.style.display = '';
+
+      document.getElementById('resolveBtn').style.display = status !== 'Resolved' ? '' : 'none';
+
+      // Load messages
+      try {
+        const res = await fetch(`${API}/api/conversations/${convId}`);
+        const conv = await res.json();
+        renderMessages(conv.messages || []);
+      } catch {
+        showToast('Failed to load messages', 'error');
+      }
+
+      loadConversations(); // refresh list
+    }
+
+    function renderMessages(messages) {
+      const container = document.getElementById('chatMessages');
+      if (!messages.length) {
+        container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted); font-size:0.85rem;">No messages yet. Start the conversation!</div>`;
+        return;
+      }
+      container.innerHTML = messages.map(m => renderMessage(m)).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderMessage(m) {
+      const isCustomer = m.sender === 'Customer';
+      const isAgent = m.sender === 'Agent';
+      const time = m.timestamp ? new Date(m.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '';
+
+      let aiBadge = '';
+      if (isCustomer && m.emotion) {
+        const lvlColors = { High:'var(--danger)', Medium:'var(--warning)', Low:'var(--success)' };
+        const col = lvlColors[m.frustration_level] || 'var(--text-muted)';
+        const escalated = m.escalated ? '🚨' : '✅';
+        aiBadge = `
+          <div class="msg-ai-badge" style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); color:${col}; font-size:0.65rem;">
+            ${escalated} ${m.emotion} · ${m.frustration_level} · ${m.urgency}
+          </div>
+        `;
+      }
+
+      if (isCustomer) {
+        return `
+          <div class="message-bubble customer">
+            <div class="msg-avatar customer">👤</div>
+            <div class="msg-content">
+              <div class="msg-text">${escapeHtml(m.text)}</div>
+              <div class="msg-meta" style="justify-content:flex-end;">
+                ${aiBadge}
+                <span class="msg-time">${time}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (isAgent) {
+        return `
+          <div class="message-bubble agent">
+            <div class="msg-avatar agent">🎧</div>
+            <div class="msg-content">
+              <div class="msg-text">${escapeHtml(m.text)}</div>
+              <div class="msg-meta">
+                <span class="msg-time">${time} · Agent</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ── Send message ────────────────────────────────────────────
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (!currentConvId) {
+        startNewChat();
+        return;
+      }
+
+      input.value = '';
+      autoResize(input);
+
+      // Show user message immediately
+      const container = document.getElementById('chatMessages');
+      const tempId = 'temp_' + Date.now();
+      const tempEl = document.createElement('div');
+      tempEl.id = tempId;
+      tempEl.innerHTML = `
+        <div class="message-bubble customer" style="opacity:0.7;">
+          <div class="msg-avatar customer">👤</div>
+          <div class="msg-content">
+            <div class="msg-text">${escapeHtml(text)}</div>
+            <div class="msg-meta" style="justify-content:flex-end;">
+              <div class="spinner" style="width:14px;height:14px;"></div>
+              <span class="msg-time">Analyzing...</span>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(tempEl);
+      container.scrollTop = container.scrollHeight;
+
+      // Show typing
+      document.getElementById('typingText').textContent = '🧠 AI analyzing message...';
+
+      try {
+        const res = await fetch(`${API}/api/analyze`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text,
+            conversation_id: currentConvId,
+            customer_name: document.getElementById('chatCustomerName').textContent
+          })
+        });
+
+        const data = await res.json();
+
+        // Remove temp, reload conversation
+        tempEl.remove();
+        const convRes = await fetch(`${API}/api/conversations/${currentConvId}`);
+        const conv = await convRes.json();
+        renderMessages(conv.messages || []);
+
+        // Update analysis panel
+        updateAnalysisPanel(data);
+
+        // If escalated, show system message
+        if (data.escalate) {
+          const sysEl = document.createElement('div');
+          sysEl.className = 'message-bubble system';
+          sysEl.innerHTML = `
+            <div class="msg-text">
+              🚨 <strong>Auto-Escalation Triggered</strong><br>
+              ${data.reason} — Priority: ${data.escalation_priority}<br>
+              <small>Routing to human agent...</small>
+            </div>
+          `;
+          container.appendChild(sysEl);
+          container.scrollTop = container.scrollHeight;
+
+          showToast(`🚨 Escalation: ${data.escalation_priority} priority!`, 'error');
+          loadConversations();
+        }
+
+      } catch (err) {
+        tempEl.remove();
+        showToast('Failed to send message', 'error');
+      }
+
+      document.getElementById('typingText').textContent = '';
+    }
+
+    // ── Update AI analysis panel ────────────────────────────────
+    function updateAnalysisPanel(data) {
+      const badge = data.emotion_badge || {};
+
+      // Emotion
+      document.getElementById('emotionIcon').textContent = badge.icon || '😐';
+      document.getElementById('emotionIcon').style.background = badge.bg || 'rgba(136,146,176,0.15)';
+      document.getElementById('emotionLabel').textContent = data.emotion || 'Neutral';
+      document.getElementById('emotionLabel').style.color = badge.color || 'var(--text-primary)';
+      document.getElementById('emotionSublabel').textContent = `${data.sentiment || 'Neutral'} · ${data.frustration_label} Frustration`;
+
+      // Frustration meter
+      const fPct = (data.frustration_score || 0) * 100;
+      const fClass = data.frustration_level === 0 ? 'low' : data.frustration_level === 1 ? 'medium' : 'high';
+      const frustMeter = document.getElementById('frustMeter');
+      frustMeter.style.width = fPct + '%';
+      frustMeter.className = `meter-fill ${fClass}`;
+      document.getElementById('frustLabel').textContent = data.frustration_label || 'Low';
+      document.getElementById('frustScore').textContent = (data.frustration_score || 0).toFixed(2);
+
+      const uPct = (data.urgency_score || 0) * 100;
+      const uClass = data.urgency === 1 ? 'high' : 'low';
+      const urgMeter = document.getElementById('urgMeter');
+      urgMeter.style.width = uPct + '%';
+      urgMeter.className = `meter-fill ${uClass}`;
+      document.getElementById('urgScore').textContent = (data.urgency_score || 0).toFixed(2);
+
+      // Escalation
+      const calmPanel = document.getElementById('calmPanel');
+      const alertPanel = document.getElementById('alertPanel');
+
+      if (data.escalate) {
+        calmPanel.style.display = 'none';
+        alertPanel.style.display = 'flex';
+        document.getElementById('alertTitle').textContent = `${data.escalation_priority} Escalation`;
+        document.getElementById('alertDesc').textContent = data.reason;
+        const pColors = { CRITICAL:'var(--critical)', HIGH:'var(--danger)', MEDIUM:'var(--warning)' };
+        document.getElementById('alertPriority').innerHTML = `<span class="badge" style="background:rgba(255,68,102,0.2); color:${pColors[data.escalation_priority]}; border-color:rgba(255,68,102,0.3);">${data.escalation_priority}</span>`;
+      } else {
+        calmPanel.style.display = 'flex';
+        alertPanel.style.display = 'none';
+        const calmText = calmPanel.querySelector('div div');
+        if (calmText) calmText.textContent = data.reason || 'Customer is calm';
+      }
+
+      // Features
+      if (data.features) {
+        document.getElementById('featuresCard').style.display = '';
+        const feats = data.features;
+        document.getElementById('featureList').innerHTML = `
+          <div class="feature-row"><span class="feature-key">CAPS Ratio</span><span class="feature-val">${(feats.caps_ratio || 0).toFixed(2)}</span></div>
+          <div class="feature-row"><span class="feature-key">Exclamations</span><span class="feature-val">${feats.exclamations || 0}</span></div>
+          <div class="feature-row"><span class="feature-key">Profanity</span><span class="feature-val" style="color:${feats.has_profanity ? 'var(--danger)' : 'var(--success)'};">${feats.has_profanity ? 'Yes' : 'No'}</span></div>
+          <div class="feature-row"><span class="feature-key">Urgent Words</span><span class="feature-val">${(feats.urgent_words_found||[]).join(', ') || 'None'}</span></div>
+          <div class="feature-row"><span class="feature-key">Neg. Prob</span><span class="feature-val">${(data.negative_prob||0).toFixed(3)}</span></div>
+          <div class="feature-row"><span class="feature-key">Pos. Prob</span><span class="feature-val">${(data.positive_prob||0).toFixed(3)}</span></div>
+        `;
+      }
+    }
+
+    // ── Helpers ─────────────────────────────────────────────────
+    function handleInputKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+    }
+
+    function setQuickMsg(text) {
+      document.getElementById('chatInput').value = text.trim();
+      document.getElementById('chatInput').focus();
+    }
+
+    function startNewChat() {
+      document.getElementById('newChatModal').classList.add('active');
+    }
+
+    function closeNewChatModal() {
+      document.getElementById('newChatModal').classList.remove('active');
+    }
+
+    async function createNewConversation() {
+      const name = document.getElementById('newChatName').value.trim() || 'Demo Customer';
+      const category = document.getElementById('newChatCategory').value;
+
+      try {
+        const res = await fetch(`${API}/api/conversations`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customer_name: name, category })
+        });
+        const conv = await res.json();
+        closeNewChatModal();
+        await loadConversations();
+        openConversation(conv.conversation_id, conv.customer_name, conv.status, conv.category);
+        showToast(`Chat started with ${name}`, 'success');
+      } catch {
+        showToast('Failed to create conversation', 'error');
+      }
+    }
+
+    async function resolveChat() {
+      if (!currentConvId) return;
+      try {
+        const hdrs = getAuthHeaders();
+        const res = await fetch(`${API}/api/conversations/${currentConvId}/status`, {
+          method: 'PATCH',
+          headers: hdrs,
+          body: JSON.stringify({ status: 'Resolved' })
+        });
+        if (res.ok) {
+          showToast('Conversation resolved ✓', 'success');
+          loadConversations();
+          document.getElementById('chatStatus').textContent = 'Resolved';
+          document.getElementById('chatStatus').className = 'conv-status Resolved';
+          document.getElementById('resolveBtn').style.display = 'none';
+        }
+      } catch {
+        showToast('Failed to resolve', 'error');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const icons = { success:'✅', error:'❌', warning:'⚠️', info:'ℹ️' };
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('newChatModal').addEventListener('click', function(e) {
+      if (e.target === this) closeNewChatModal();
+    });
+
+    // ── Init ────────────────────────────────────────────────────
+    loadConversations();
+  </script>
+</body>
+</html>

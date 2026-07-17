@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EscalateAI – Create Account</title>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--accent-primary:#00d4ff;--accent-secondary:#0057ff;--grad-primary:linear-gradient(135deg,#00d4ff 0%,#0057ff 100%);}
+    body{font-family:'Space Grotesk',sans-serif;background:#040810;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px 40px;}
+    .page-bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(0,212,255,0.06) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 20% 80%,rgba(0,87,255,0.06) 0%,transparent 55%),#040810;}
+    .page-grid { display: none; }
+    
+    
+    
+    .auth-card{position:relative;z-index:2;background:rgba(3,11,24,0.96);backdrop-filter:blur(24px);border:1px solid rgba(0,212,255,0.12);border-radius:8px;padding:40px 36px;box-shadow:0 40px 80px rgba(0,0,0,0.65);width:100%;max-width:480px;overflow:hidden;}
+    .auth-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.55),transparent);}
+    .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .brand-icon{width:36px;height:36px;border-radius:7px;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(0,212,255,0.32);}
+    .brand-name{font-weight:700;font-size:1.1rem;letter-spacing:-0.02em;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .back-link{font-size:0.76rem;color:#2e3f5c;text-decoration:none;font-family:'JetBrains Mono',monospace;transition:color 0.15s;}
+    .back-link:hover{color:#00d4ff;}
+    .card-headline{font-size:1.5rem;font-weight:700;letter-spacing:-0.02em;color:#dce8f8;margin-bottom:4px;}
+    .card-sub{font-size:0.78rem;color:#2e3f5c;font-family:'JetBrains Mono',monospace;margin-bottom:22px;}
+    /* Role selector */
+    .role-selector{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
+    .role-btn{padding:12px 10px;background:rgba(0,212,255,0.03);border:1.5px solid rgba(0,212,255,0.12);border-radius:6px;cursor:pointer;transition:all 0.15s;text-align:center;}
+    .role-btn:hover{border-color:rgba(0,212,255,0.30);background:rgba(0,212,255,0.05);}
+    .role-btn.active{border-color:#00d4ff;background:rgba(0,212,255,0.09);box-shadow:0 0 0 1px rgba(0,212,255,0.15) inset;}
+    .role-btn-icon{font-size:1.3rem;margin-bottom:5px;}
+    .role-btn-title{font-size:0.82rem;font-weight:700;color:#c8d8f0;display:block;}
+    .role-btn-desc{font-size:0.68rem;color:#2e3f5c;font-family:'JetBrains Mono',monospace;margin-top:2px;display:block;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .form-group{margin-bottom:13px;}
+    .form-label{display:block;font-size:0.70rem;font-weight:600;color:#3a4e6a;margin-bottom:5px;letter-spacing:0.08em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
+    .form-input{width:100%;padding:10px 12px;background:rgba(0,212,255,0.03);border:1px solid rgba(0,212,255,0.12);border-radius:5px;color:#dce8f8;font-size:0.86rem;font-family:'Space Grotesk',sans-serif;transition:all 0.2s;box-sizing:border-box;}
+    .form-input:focus{outline:none;border-color:rgba(0,212,255,0.42);box-shadow:0 0 0 3px rgba(0,212,255,0.07);}
+    .form-input::placeholder{color:#1a2838;}
+    .btn-submit{width:100%;padding:12px;background:var(--grad-primary);border:none;border-radius:5px;color:#030c1a;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 4px 20px rgba(0,212,255,0.24);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:0.05em;text-transform:uppercase;}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,212,255,0.38);}
+    .btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+    .auth-footer{text-align:center;margin-top:18px;font-size:0.76rem;color:#2e3f5c;}
+    .auth-footer a{color:#00d4ff;text-decoration:none;font-weight:600;}
+    .error-box{background:rgba(255,50,80,0.07);border:1px solid rgba(255,50,80,0.20);border-radius:5px;padding:8px 12px;font-size:0.78rem;color:#ff6080;display:none;margin-bottom:12px;align-items:center;gap:8px;}
+    .error-box.show{display:flex;}
+    .success-box{background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.20);border-radius:5px;padding:8px 12px;font-size:0.78rem;color:#00d4ff;display:none;margin-bottom:12px;align-items:center;gap:8px;}
+    .success-box.show{display:flex;}
+    .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,0.2);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .pw-strength{height:3px;border-radius:2px;margin-top:6px;transition:all 0.3s;background:rgba(0,212,255,0.06);}
+    .pw-strength.weak{background:linear-gradient(90deg,#ff4466,transparent);}
+    .pw-strength.medium{background:linear-gradient(90deg,#f5a623,transparent);}
+    .pw-strength.strong{background:var(--grad-primary);}
+    .terms{font-size:0.72rem;color:#2e3f5c;text-align:center;margin-top:12px;line-height:1.6;}
+    .nav-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,8,16,0.94);border-bottom:1px solid rgba(0,212,255,0.07);}
+    .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;}
+    .nav-links-row{display:flex;gap:4px;}
+    .nav-link-sm{padding:6px 12px;border-radius:5px;font-size:0.82rem;font-weight:500;color:#4a5a78;text-decoration:none;transition:all 0.15s;}
+    .nav-link-sm:hover{background:rgba(0,212,255,0.07);color:#00d4ff;}
+    .nav-brand-sm{display:flex;align-items:center;gap:9px;text-decoration:none;}
+    .nav-icon-sm{width:30px;height:30px;border-radius:6px;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(0,212,255,0.30);}
+    .nav-name-sm{font-weight:700;font-size:1rem;letter-spacing:-0.02em;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  </style>
+</head>
+<body>
+  <div class="page-bg"></div>
+  <div class="page-grid"></div>
+  
+  
+
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand-sm">
+        <div class="nav-icon-sm" style="width:30px;height:30px;background:none;padding:0;box-shadow:none;border-radius:0;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgs" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0057ff"/><stop offset="100%" stop-color="#00d4ff"/></linearGradient><filter id="glows" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="32" height="32" rx="7" fill="#040810"/><rect width="32" height="32" rx="7" fill="url(#lgs)" opacity="0.15"/><rect x="0.5" y="0.5" width="31" height="31" rx="6.5" stroke="url(#lgs)" stroke-width="0.6" opacity="0.5"/><g filter="url(#glows)"><rect x="5" y="21" width="5" height="6" rx="1" fill="url(#lgs)" opacity="0.55"/><rect x="13.5" y="15" width="5" height="12" rx="1" fill="url(#lgs)" opacity="0.78"/><rect x="22" y="12" width="5" height="15" rx="1" fill="url(#lgs)"/><polygon points="24.5,4 27.5,12 21.5,12" fill="#00d4ff"/></g></svg></div>
+        <span class="nav-name-sm">EscalateAI</span>
+      </a>
+      <div class="nav-links-row">
+        <a href="/" class="nav-link-sm">Home</a>
+        <a href="/chat" class="nav-link-sm">Chat</a>
+        <a href="/demo" class="nav-link-sm">Demo</a>
+        <a href="/login" class="nav-link-sm" style="color:#00d4ff;">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-card">
+    <div class="card-top">
+      <a href="/" class="brand">
+        <div class="brand-icon" style="width:36px;height:36px;background:none;padding:0;box-shadow:none;border-radius:0;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgs" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0057ff"/><stop offset="100%" stop-color="#00d4ff"/></linearGradient><filter id="glows" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="32" height="32" rx="7" fill="#040810"/><rect width="32" height="32" rx="7" fill="url(#lgs)" opacity="0.15"/><rect x="0.5" y="0.5" width="31" height="31" rx="6.5" stroke="url(#lgs)" stroke-width="0.6" opacity="0.5"/><g filter="url(#glows)"><rect x="5" y="21" width="5" height="6" rx="1" fill="url(#lgs)" opacity="0.55"/><rect x="13.5" y="15" width="5" height="12" rx="1" fill="url(#lgs)" opacity="0.78"/><rect x="22" y="12" width="5" height="15" rx="1" fill="url(#lgs)"/><polygon points="24.5,4 27.5,12 21.5,12" fill="#00d4ff"/></g></svg></div>
+        <span class="brand-name">EscalateAI</span>
+      </a>
+      <a href="/login" class="back-link">&larr; sign_in</a>
+    </div>
+
+    <h1 class="card-headline">Create Account</h1>
+    <p class="card-sub">// select role and initialize credentials</p>
+
+    <!-- Role selector -->
+    <div class="role-selector">
+      <div class="role-btn active" id="roleCustomer" onclick="selectRole('customer')">
+        <div class="role-btn-icon">&#128100;</div>
+        <span class="role-btn-title">Customer</span>
+        <span class="role-btn-desc">Support access</span>
+      </div>
+      <div class="role-btn" id="roleAgent" onclick="selectRole('agent')">
+        <div class="role-btn-icon">&#127911;</div>
+        <span class="role-btn-title">Support Agent</span>
+        <span class="role-btn-desc">Workspace access</span>
+      </div>
+    </div>
+
+    <div class="error-box" id="errorBox"><span>&#9888;</span><span id="errorMsg"></span></div>
+    <div class="success-box" id="successBox"><span>&#10003;</span><span id="successMsg"></span></div>
+
+    <form id="signupForm" onsubmit="handleSignup(event)">
+      <input type="hidden" id="selectedRole" value="customer"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="fullName">Full Name</label>
+          <input id="fullName" type="text" class="form-input" placeholder="John Smith" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input id="username" type="text" class="form-input" placeholder="john_smith" required autocomplete="username"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input id="email" type="email" class="form-input" placeholder="john@company.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input id="password" type="password" class="form-input" placeholder="Minimum 6 characters" required oninput="checkPasswordStrength(this.value)"/>
+        <div class="pw-strength" id="pwStrength"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" class="form-input" placeholder="Re-enter password" required/>
+      </div>
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span id="btnText">+ Initialize Account</span>
+        <span id="btnSpinner" class="spinner" style="display:none;"></span>
+      </button>
+    </form>
+    <div class="auth-footer">Already have access? <a href="/login">Sign In &rarr;</a></div>
+    <div class="terms">By creating an account you agree to our terms of service.</div>
+  </div>
+
+  <script>
+    let selectedRole = 'customer';
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById('selectedRole').value = role;
+      document.getElementById('roleCustomer').classList.toggle('active', role === 'customer');
+      document.getElementById('roleAgent').classList.toggle('active', role === 'agent');
+    }
+    function checkPasswordStrength(pw) {
+      const bar = document.getElementById('pwStrength');
+      if(!pw){ bar.className='pw-strength'; return; }
+      if(pw.length < 6){ bar.className='pw-strength weak'; return; }
+      const hasNum = /\d/.test(pw), hasUpper = /[A-Z]/.test(pw), hasSpecial = /[!@#$%^&*]/.test(pw);
+      const score = [pw.length>=8, hasNum, hasUpper, hasSpecial].filter(Boolean).length;
+      bar.className = score >= 3 ? 'pw-strength strong' : score >= 2 ? 'pw-strength medium' : 'pw-strength weak';
+    }
+    async function handleSignup(e) {
+      e.preventDefault();
+      const errorBox=document.getElementById('errorBox'), successBox=document.getElementById('successBox');
+      const errorMsg=document.getElementById('errorMsg'), successMsg=document.getElementById('successMsg');
+      const btn=document.getElementById('submitBtn'), spinner=document.getElementById('btnSpinner'), btnText=document.getElementById('btnText');
+      errorBox.classList.remove('show'); successBox.classList.remove('show');
+      const fullName=document.getElementById('fullName').value.trim();
+      const username=document.getElementById('username').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const password=document.getElementById('password').value;
+      const confirm=document.getElementById('confirmPassword').value;
+      if(password !== confirm){ errorMsg.textContent='Passwords do not match'; errorBox.classList.add('show'); return; }
+      if(password.length < 6){ errorMsg.textContent='Password must be at least 6 characters'; errorBox.classList.add('show'); return; }
+      btn.disabled=true; spinner.style.display='inline-block'; btnText.textContent='Initializing...';
+      try {
+        const res=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password,full_name:fullName,email,role:selectedRole})});
+        const data=await res.json();
+        if(!res.ok) throw new Error(data.detail||'Registration failed');
+        localStorage.setItem('token',data.access_token); localStorage.setItem('user',JSON.stringify(data.user));
+        successMsg.textContent='Account created. Redirecting...'; successBox.classList.add('show');
+        setTimeout(()=>{if(selectedRole==='agent') window.location='/agent'; else window.location='/chat';}, 1200);
+      } catch(err) {
+        errorMsg.textContent=err.message; errorBox.classList.add('show');
+        btn.disabled=false; spinner.style.display='none'; btnText.textContent='+ Initialize Account';
+      }
+    }
+  </script>
+</body>
+</html>
+
+

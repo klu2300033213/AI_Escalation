@@ -1,0 +1,47 @@
+[
+  {
+    "id": "A001",
+    "name": "Ravi Kumar",
+    "email": "ravi@support.ai",
+    "status": "online",
+    "active_chats": 2,
+    "resolved_today": 8,
+    "avg_rating": 4.7
+  },
+  {
+    "id": "A002",
+    "name": "Sneha Patel",
+    "email": "sneha@support.ai",
+    "status": "online",
+    "active_chats": 3,
+    "resolved_today": 12,
+    "avg_rating": 4.5
+  },
+  {
+    "id": "A003",
+    "name": "Arjun Nair",
+    "email": "arjun@support.ai",
+    "status": "busy",
+    "active_chats": 5,
+    "resolved_today": 6,
+    "avg_rating": 4.8
+  },
+  {
+    "id": "A004",
+    "name": "Mohan Das",
+    "email": "mohan@support.ai",
+    "status": "online",
+    "active_chats": 1,
+    "resolved_today": 15,
+    "avg_rating": 4.3
+  },
+  {
+    "id": "A005",
+    "name": "Priya Nair",
+    "email": "priya@support.ai",
+    "status": "offline",
+    "active_chats": 0,
+    "resolved_today": 9,
+    "avg_rating": 4.6
+  }
+]

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EscalateAI – Live Demo</title>
+  <meta name="description" content="EscalateAI Demo: Try the AI frustration and urgency detection engine live. Real-time NLP analysis powered by DistilBERT."/>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ══════════════════════════════════════
+       DEMO PAGE — Amber Spark Theme
+    ══════════════════════════════════════ */
+    :root {
+      --accent-primary:   #ffab00;
+      --accent-secondary: #ff6b00;
+      --accent-glow:      rgba(255, 171, 0, 0.15);
+      --accent-glow-purple: rgba(255, 107, 0, 0.18);
+      --bg-primary:   #0c0800;
+      --bg-secondary: #160e00;
+      --bg-card:      rgba(32, 20, 0, 0.78);
+      --bg-card-hover:rgba(46, 30, 0, 0.92);
+      --border-subtle: rgba(255, 171, 0, 0.09);
+      --border-accent: rgba(255, 171, 0, 0.28);
+      --border-glow:   rgba(255, 171, 0, 0.55);
+      --text-accent:  #ffab00;
+      --grad-primary: linear-gradient(135deg, #ffab00 0%, #ff6b00 100%);
+      --grad-bg: radial-gradient(ellipse at 20% 15%, rgba(255,171,0,0.10) 0%, transparent 50%),
+                 radial-gradient(ellipse at 80% 85%, rgba(255,107,0,0.09) 0%, transparent 50%),
+                 #0c0800;
+      --shadow-accent: 0 0 24px rgba(255,171,0,0.22);
+      --shadow-glow:   0 0 40px rgba(255,171,0,0.16);
+    }
+    body { font-family: 'Sora', 'Inter', sans-serif; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,171,0,0.30); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,171,0,0.50); }
+    .gradient-text {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav {
+      background: rgba(12,8,0,0.90);
+      border-bottom: 1px solid rgba(255,171,0,0.11);
+    }
+    .nav-logo-demo {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#ffab00,#ff6b00);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 18px rgba(255,171,0,0.45);
+    }
+    .nav-link:hover { background: rgba(255,171,0,0.09); }
+    .nav-link.active { background: rgba(255,171,0,0.13); color: #ffab00; }
+    .btn-primary { background: var(--grad-primary); box-shadow: 0 4px 20px rgba(255,171,0,0.35); }
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(255,171,0,0.52); }
+    .btn-ghost { border-color: rgba(255,171,0,0.32); color: #ffab00; }
+    .btn-ghost:hover { background: rgba(255,171,0,0.09); }
+    .live-dot { background: #ffab00; }
+    .live-indicator { color: #ffab00; }
+    .demo-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+    }
+
+    .demo-hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .demo-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .demo-container { grid-template-columns: 1fr; }
+    }
+
+    /* Input panel */
+    .demo-input-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-input-panel::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 30%;
+      right: 30%;
+      height: 2px;
+      background: var(--grad-primary);
+    }
+
+    .demo-textarea {
+      width: 100%;
+      padding: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      resize: vertical;
+      min-height: 120px;
+      outline: none;
+      transition: all var(--transition-fast);
+      line-height: 1.7;
+    }
+
+    .demo-textarea:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .demo-textarea::placeholder { color: var(--text-muted); }
+
+    .analyze-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--grad-primary);
+      border: none;
+      border-radius: var(--radius-md);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all var(--transition-med);
+      box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+    }
+
+    .analyze-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,212,255,0.45);
+    }
+
+    .analyze-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Result panel */
+    .demo-result-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: all var(--transition-med);
+    }
+
+    .result-card.escalated {
+      border-color: rgba(255,68,102,0.4);
+      background: rgba(255,34,85,0.05);
+      box-shadow: 0 0 30px rgba(255,34,85,0.1);
+    }
+
+    .result-card.calm {
+      border-color: rgba(0,229,160,0.3);
+      background: rgba(0,229,160,0.03);
+    }
+
+    /* Emotion big display */
+    .emotion-big {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .emotion-emoji {
+      font-size: 4rem;
+      margin-bottom: 12px;
+      transition: all 0.4s ease;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .emotion-name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .emotion-sentiment {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Score displays */
+    .scores-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .score-item {
+      text-align: center;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-md);
+    }
+
+    .score-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .score-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Quick samples */
+    .sample-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sample-btn {
+      text-align: left;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
+
+    .sample-btn:hover {
+      background: rgba(0,212,255,0.06);
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    .sample-btn.danger:hover {
+      background: rgba(255,68,102,0.06);
+      border-color: rgba(255,68,102,0.3);
+    }
+
+    .sample-label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Features breakdown */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .feature-chip {
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .feature-chip .val {
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* History */
+    .history-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.02);
+      margin-bottom: 8px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .history-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .history-text { font-size: 0.8rem; color: var(--text-secondary); flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .history-badge { font-size: 0.7rem; font-weight: 600; flex-shrink: 0; }
+
+    /* Placeholder state */
+    .result-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .result-placeholder .icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.4; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <div class="nav-logo-demo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="3" fill="white"/>
+            <path d="M12 5C12 5 9 8 9 12C9 16 12 19 12 19" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 5C12 5 15 8 15 12C15 16 12 19 12 19" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="5" cy="12" r="1.5" fill="rgba(255,255,255,0.7)"/>
+            <circle cx="19" cy="12" r="1.5" fill="rgba(255,255,255,0.7)"/>
+            <line x1="6.5" y1="12" x2="9" y2="12" stroke="white" stroke-width="1.2"/>
+            <line x1="15" y1="12" x2="17.5" y2="12" stroke="white" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <span class="nav-title" style="background:linear-gradient(90deg,#ffab00,#ff6b00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Sora',sans-serif;letter-spacing:-0.02em;font-weight:800;">EscalateAI</span>
+          <span class="nav-subtitle" style="color:rgba(255,171,0,0.65);">Live Demo</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/chat" class="nav-link">Live Chat</a>
+        <a href="/demo" class="nav-link active">Demo</a>
+        <a href="/analytics" class="nav-link">Analytics</a>
+        <a href="/admin" class="nav-link">Admin</a>
+        <a href="/agent" class="nav-link">Agent</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          AI Ready
+        </div>
+        <a href="/login" class="btn btn-sm btn-ghost" style="font-size:0.78rem;">Sign In</a>
+        <a href="/signup" class="btn btn-sm btn-primary" style="font-size:0.78rem;">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="demo-layout">
+    <!-- Hero -->
+    <div class="demo-hero">
+      <div style="display:inline-flex; align-items:center; gap:8px; background:var(--accent-glow); border:1px solid var(--border-accent); border-radius:99px; padding:6px 16px; font-size:0.78rem; color:var(--accent-primary); font-weight:600; margin-bottom:20px;">
+        ⚡ Powered by DistilBERT + Rule-based Engine
+      </div>
+      <h1 class="page-title">
+        Analyze Customer <span class="gradient-text">Frustration & Urgency</span>
+      </h1>
+      <p style="color:var(--text-secondary); font-size:1rem; margin-top:12px; max-width:560px; margin-left:auto; margin-right:auto; line-height:1.8;">
+        Type any customer support message and our AI will instantly detect emotion, frustration intensity,
+        urgency level, and whether the conversation should be escalated.
+      </p>
+    </div>
+
+    <!-- Main demo area -->
+    <div class="demo-container">
+      <!-- Left: Input -->
+      <div>
+        <div class="demo-input-panel">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:12px;">ENTER MESSAGE TO ANALYZE</div>
+          <textarea
+            id="demoInput"
+            class="demo-textarea"
+            placeholder="Type a customer message here...&#10;&#10;Example: 'I've been waiting for 3 hours and nobody has responded! This is completely unacceptable!'"
+            oninput="clearResults()"
+          ></textarea>
+          <button id="analyzeBtn" class="analyze-btn" onclick="analyzeText()">
+            <span id="analyzeBtnText">🧠 Analyze Now</span>
+            <span id="analyzeBtnSpinner" class="spinner" style="display:none;"></span>
+          </button>
+
+          <!-- Sample messages -->
+          <div style="margin-top:20px;">
+            <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600; letter-spacing:0.06em; margin-bottom:10px;">SAMPLE MESSAGES TO TRY:</div>
+            <div class="sample-grid">
+              <button class="sample-btn danger" onclick="setAndAnalyze(this.querySelector('.txt').textContent.trim())">
+                <span class="sample-label" style="color:var(--danger);">🚨 High Frustration</span>
+                <span class="txt">I've been waiting for 2 hours, this is unacceptable! Nobody is helping me!</span>
+              </button>
+              <button class="sample-btn danger" onclick="setAndAnalyze(this.querySelector('.txt').textContent.trim())">
+                <span class="sample-label" style="color:var(--danger);">⚡ Critical Urgent</span>
+                <span class="txt">This is ridiculous! I will cancel my subscription if not resolved TODAY!</span>
+              </button>
+              <button class="sample-btn" onclick="setAndAnalyze(this.querySelector('.txt').textContent.trim())">
+                <span class="sample-label" style="color:var(--warning);">😟 Mild Frustration</span>
+                <span class="txt">Is there any update? I'm getting a bit frustrated with the delay.</span>
+              </button>
+              <button class="sample-btn" onclick="setAndAnalyze(this.querySelector('.txt').textContent.trim())">
+                <span class="sample-label" style="color:var(--accent-primary);">🚨 ASAP Urgent</span>
+                <span class="txt">Please respond ASAP! My account is locked and I can't access anything NOW!</span>
+              </button>
+              <button class="sample-btn" onclick="setAndAnalyze(this.querySelector('.txt').textContent.trim())">
+                <span class="sample-label" style="color:var(--success);">😊 Positive</span>
+                <span class="txt">Thank you so much for solving this quickly! Great service!</span>
+              </button>
+              <button class="sample-btn" onclick="setAndAnalyze(this.querySelector('.txt').textContent.trim())">
+                <span class="sample-label" style="color:var(--text-secondary);">😐 Neutral</span>
+                <span class="txt">Could you please tell me the status of my order?</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis history -->
+        <div style="margin-top:20px;">
+          <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600; letter-spacing:0.08em; margin-bottom:10px;">RECENT ANALYSES</div>
+          <div id="history" style="max-height:220px; overflow-y:auto;">
+            <div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.8rem;">
+              No analyses yet. Try analyzing a message!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div class="demo-result-panel" id="resultsPanel">
+        <!-- Placeholder -->
+        <div class="result-card" id="resultPlaceholder">
+          <div class="result-placeholder">
+            <div class="icon">🧠</div>
+            <h3 style="color:var(--text-secondary); margin-bottom:8px;">Ready to Analyze</h3>
+            <p style="font-size:0.85rem;">Enter a message on the left and click <strong style="color:var(--accent-primary);">Analyze Now</strong> to see the AI results here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    let analysisHistory = [];
+
+    async function analyzeText() {
+      const text = document.getElementById('demoInput').value.trim();
+      if (!text) {
+        showToast('Please enter a message to analyze', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('analyzeBtn');
+      const btnText = document.getElementById('analyzeBtnText');
+      const spinner = document.getElementById('analyzeBtnSpinner');
+      btn.disabled = true;
+      btnText.textContent = 'Analyzing...';
+      spinner.style.display = 'inline-block';
+
+      try {
+        const res = await fetch('/api/analyze/quick', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        renderResults(data, text);
+        addToHistory(text, data);
+      } catch {
+        showToast('API not available. Make sure the server is running!', 'error');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = '🧠 Analyze Now';
+        spinner.style.display = 'none';
+      }
+    }
+
+    function setAndAnalyze(text) {
+      document.getElementById('demoInput').value = text;
+      analyzeText();
+    }
+
+    function clearResults() {
+      // Don't clear, just keep
+    }
+
+    function renderResults(data, text) {
+      const badge = data.emotion_badge || {};
+      const isEscalated = data.escalate;
+      const fPct = (data.frustration_score || 0) * 100;
+      const uPct = (data.urgency_score || 0) * 100;
+      const fClass = data.frustration_level === 0 ? 'low' : data.frustration_level === 1 ? 'medium' : 'high';
+      const priColors = { CRITICAL:'var(--critical)', HIGH:'var(--danger)', MEDIUM:'var(--warning)', LOW:'var(--success)' };
+
+      document.getElementById('resultPlaceholder').style.display = 'none';
+
+      const panel = document.getElementById('resultsPanel');
+
+      // Remove old dynamic results
+      document.querySelectorAll('.dynamic-result').forEach(el => el.remove());
+
+      // Emotion card
+      const emotionCard = document.createElement('div');
+      emotionCard.className = `result-card dynamic-result ${isEscalated ? 'escalated' : 'calm'}`;
+      emotionCard.innerHTML = `
+        <div class="emotion-big">
+          <div class="emotion-emoji" style="color:${badge.color || 'var(--text-primary)'}">${badge.icon || '😐'}</div>
+          <div class="emotion-name" style="color:${badge.color || 'var(--text-primary)'}">${data.emotion || 'Neutral'}</div>
+          <div class="emotion-sentiment">${data.sentiment || 'Neutral'} sentiment · ${data.frustration_label} frustration</div>
+          <div style="margin-top:12px;">
+            ${isEscalated
+              ? `<span class="badge badge-high" style="font-size:0.8rem; padding:5px 14px;">🚨 ESCALATE ${data.escalation_priority}</span>`
+              : `<span class="badge badge-low" style="font-size:0.8rem; padding:5px 14px;">✅ No Escalation</span>`
+            }
+          </div>
+        </div>
+
+        <div class="scores-grid">
+          <div class="score-item">
+            <div class="score-val" style="color:${fClass==='high'?'var(--danger)':fClass==='medium'?'var(--warning)':'var(--success)'}">${data.frustration_score.toFixed(3)}</div>
+            <div class="score-label">FRUSTRATION SCORE</div>
+          </div>
+          <div class="score-item">
+            <div class="score-val" style="color:${data.urgency===1?'var(--warning)':'var(--success)'}">${data.urgency_score.toFixed(3)}</div>
+            <div class="score-label">URGENCY SCORE</div>
+          </div>
+          <div class="score-item">
+            <div class="score-val" style="color:var(--danger);">${data.negative_prob.toFixed(3)}</div>
+            <div class="score-label">NEG. PROBABILITY</div>
+          </div>
+          <div class="score-item">
+            <div class="score-val" style="color:var(--success);">${data.positive_prob.toFixed(3)}</div>
+            <div class="score-label">POS. PROBABILITY</div>
+          </div>
+        </div>
+      `;
+      panel.appendChild(emotionCard);
+
+      // Meters card
+      const metersCard = document.createElement('div');
+      metersCard.className = 'result-card dynamic-result';
+      metersCard.innerHTML = `
+        <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); letter-spacing:0.08em; margin-bottom:14px;">FRUSTRATION & URGENCY LEVELS</div>
+        <div class="meter-container" style="margin-bottom:14px;">
+          <div class="meter-label"><span>Frustration: ${data.frustration_label}</span><span>${fPct.toFixed(1)}%</span></div>
+          <div class="meter-bar"><div class="meter-fill ${fClass}" style="width:${fPct}%;"></div></div>
+        </div>
+        <div class="meter-container" style="margin-bottom:14px;">
+          <div class="meter-label"><span>Urgency: ${data.urgency_label}</span><span>${uPct.toFixed(1)}%</span></div>
+          <div class="meter-bar"><div class="meter-fill ${data.urgency===1?'high':'low'}" style="width:${uPct}%;"></div></div>
+        </div>
+        <div style="margin-top:16px; padding:12px; border-radius:var(--radius-md); background:${isEscalated?'rgba(255,68,102,0.08)':'rgba(0,229,160,0.06)'}; border:1px solid ${isEscalated?'rgba(255,68,102,0.25)':'rgba(0,229,160,0.2)'};">
+          <div style="font-size:0.85rem; font-weight:700; color:${isEscalated?'var(--danger)':'var(--success)'}; margin-bottom:4px;">
+            ${isEscalated ? '🚨 Escalation Decision' : '✅ No Escalation'}
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-secondary);">${data.reason}</div>
+          ${isEscalated ? `<div style="margin-top:8px;"><span class="badge" style="background:rgba(255,68,102,0.2); color:${priColors[data.escalation_priority]}; border-color:rgba(255,68,102,0.3);">Priority: ${data.escalation_priority}</span></div>` : ''}
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:8px;">💡 ${data.recommended_action}</div>
+        </div>
+      `;
+      panel.appendChild(metersCard);
+
+      // Features card
+      const feats = data.features || {};
+      const featCard = document.createElement('div');
+      featCard.className = 'result-card dynamic-result';
+      featCard.innerHTML = `
+        <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); letter-spacing:0.08em; margin-bottom:14px;">DETECTED FEATURES (BERT + RULES)</div>
+        <div class="feature-grid">
+          <div class="feature-chip">
+            <div style="font-size:0.65rem; color:var(--text-muted);">CAPS RATIO</div>
+            <span class="val" style="color:${feats.caps_ratio>0.4?'var(--warning)':'var(--text-secondary)'};">${(feats.caps_ratio||0).toFixed(2)}</span>
+          </div>
+          <div class="feature-chip">
+            <div style="font-size:0.65rem; color:var(--text-muted);">EXCLAMATIONS</div>
+            <span class="val" style="color:${feats.exclamations>=3?'var(--danger)':'var(--text-secondary)'};">${feats.exclamations||0}</span>
+          </div>
+          <div class="feature-chip">
+            <div style="font-size:0.65rem; color:var(--text-muted);">PROFANITY</div>
+            <span class="val" style="color:${feats.has_profanity?'var(--danger)':'var(--success)'};">${feats.has_profanity?'Yes':'No'}</span>
+          </div>
+          <div class="feature-chip" style="grid-column:span 3;">
+            <div style="font-size:0.65rem; color:var(--text-muted); margin-bottom:4px;">URGENT WORDS DETECTED</div>
+            <span class="val" style="font-size:0.8rem; color:var(--warning);">${(feats.urgent_words_found||[]).join(', ')||'None detected'}</span>
+          </div>
+        </div>
+      `;
+      panel.appendChild(featCard);
+    }
+
+    function addToHistory(text, data) {
+      analysisHistory.unshift({ text, data, time: new Date() });
+      if (analysisHistory.length > 10) analysisHistory.pop();
+
+      const histEl = document.getElementById('history');
+      histEl.innerHTML = analysisHistory.map(h => {
+        const badge = h.data.emotion_badge || {};
+        const escaped = h.text.length > 60 ? h.text.substring(0,60)+'...' : h.text;
+        const time = h.time.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+        return `
+          <div class="history-item" style="cursor:pointer;" onclick="setAndAnalyze('${h.text.replace(/'/g,"\\'")}')">
+            <span class="history-icon">${badge.icon||'😐'}</span>
+            <span class="history-text">${escaped}</span>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+              <span class="history-badge" style="color:${h.data.escalate?'var(--danger)':'var(--success)'};">${h.data.escalate?'🚨':'✅'}</span>
+              <span style="font-size:0.65rem; color:var(--text-muted);">${time}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Enter key to analyze
+    document.getElementById('demoInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.ctrlKey) {
+        analyzeText();
+      }
+    });
+
+    function showToast(msg, type = 'info') {
+      const icons = { success:'✅', error:'❌', warning:'⚠️', info:'ℹ️' };
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    // Auto-analyze first sample on load
+    setTimeout(() => {
+      document.getElementById('demoInput').value = "I've been waiting for 2 hours, this is completely unacceptable! Please help me now!";
+      analyzeText();
+    }, 500);
+  </script>
+</body>
+</html>

@@ -1,0 +1,905 @@
+[
+  {
+    "conversation_id": "C001",
+    "customer_name": "Priya Sharma",
+    "agent_name": "Test Agent",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "This is the third time I'm contacting support! My issue is still not resolved!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "High",
+        "urgency": "Normal",
+        "escalated": true,
+        "timestamp": "2024-01-15T09:00:00"
+      },
+      {
+        "id": "M002",
+        "sender": "Agent",
+        "text": "I'm really sorry for the inconvenience. Let me check this for you immediately.",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-15T09:01:00"
+      },
+      {
+        "sender": "Agent",
+        "text": "Thank you for contacting us. I am looking into your issue right now.",
+        "agent_name": "Test Agent",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2026-07-17T07:53:04.993817",
+        "id": "M003"
+      }
+    ],
+    "status": "Resolved",
+    "created_at": "2024-01-15T09:00:00",
+    "category": "Billing"
+  },
+  {
+    "conversation_id": "C002",
+    "customer_name": "Arun Mehta",
+    "agent_name": "Test Agent",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "I've been waiting for 2 hours, this is unacceptable!",
+        "sentiment": "Negative",
+        "emotion": "Anger",
+        "frustration_level": "High",
+        "urgency": "Urgent",
+        "escalated": true,
+        "timestamp": "2024-01-15T10:00:00"
+      },
+      {
+        "id": "M002",
+        "sender": "Agent",
+        "text": "I apologize for the delay, I will escalate this right away.",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Urgent",
+        "escalated": false,
+        "timestamp": "2024-01-15T10:02:00"
+      },
+      {
+        "sender": "Agent",
+        "text": "We have escalated your issue to a senior specialist.",
+        "agent_name": "Test Agent",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2026-07-17T08:20:25.768716",
+        "id": "M003"
+      }
+    ],
+    "status": "Resolved",
+    "created_at": "2024-01-15T10:00:00",
+    "category": "Technical"
+  },
+  {
+    "conversation_id": "C003",
+    "customer_name": "Deepa Nair",
+    "agent_name": null,
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Could you please tell me when my order arrives?",
+        "sentiment": "Neutral",
+        "emotion": "Curiosity",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-15T11:00:00"
+      },
+      {
+        "sender": "Agent",
+        "text": "test",
+        "agent_name": "Admin Prakash",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2026-07-17T08:26:01.666459",
+        "id": "M002"
+      },
+      {
+        "sender": "Agent",
+        "text": "test",
+        "agent_name": "Test Agent",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2026-07-17T08:26:01.703126",
+        "id": "M003"
+      }
+    ],
+    "status": "Active",
+    "created_at": "2024-01-15T11:00:00",
+    "category": "Order"
+  },
+  {
+    "conversation_id": "C004",
+    "customer_name": "Vikram Singh",
+    "agent_name": "Mohan Das",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "My internet has been down for 3 days! This is completely unacceptable!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "High",
+        "urgency": "Critical",
+        "escalated": true,
+        "timestamp": "2024-01-15T12:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-15T12:00:00",
+    "category": "Technical"
+  },
+  {
+    "conversation_id": "C005",
+    "customer_name": "Kavya Reddy",
+    "agent_name": "Ravi Kumar",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Thanks for the quick response, much appreciated!",
+        "sentiment": "Positive",
+        "emotion": "Gratitude",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-15T13:00:00"
+      }
+    ],
+    "status": "Resolved",
+    "created_at": "2024-01-15T13:00:00",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C006",
+    "customer_name": "Rahul Gupta",
+    "agent_name": "Sneha Patel",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Why is nobody responding to my query? I've been waiting for hours!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "Medium",
+        "urgency": "Urgent",
+        "escalated": true,
+        "timestamp": "2024-01-15T14:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-15T14:00:00",
+    "category": "Support"
+  },
+  {
+    "conversation_id": "C007",
+    "customer_name": "Meena Krishnan",
+    "agent_name": "Arjun Nair",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "I need this fixed before my meeting starts in an hour. Please hurry!",
+        "sentiment": "Negative",
+        "emotion": "Anxiety",
+        "frustration_level": "Medium",
+        "urgency": "Urgent",
+        "escalated": true,
+        "timestamp": "2024-01-15T15:00:00"
+      }
+    ],
+    "status": "Active",
+    "created_at": "2024-01-15T15:00:00",
+    "category": "Technical"
+  },
+  {
+    "conversation_id": "C008",
+    "customer_name": "Suresh Pillai",
+    "agent_name": "Mohan Das",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "The replacement product arrived damaged again! This is the second time!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "High",
+        "urgency": "Normal",
+        "escalated": true,
+        "timestamp": "2024-01-15T16:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-15T16:00:00",
+    "category": "Product"
+  },
+  {
+    "conversation_id": "C009",
+    "customer_name": "Ananya Iyer",
+    "agent_name": null,
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Hello, just checking on my refund status. Any update?",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-15T17:00:00"
+      }
+    ],
+    "status": "Active",
+    "created_at": "2024-01-15T17:00:00",
+    "category": "Billing"
+  },
+  {
+    "conversation_id": "C010",
+    "customer_name": "Rajesh Kumar",
+    "agent_name": "Ravi Kumar",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "This is ridiculous! I will cancel my subscription if not resolved today!",
+        "sentiment": "Negative",
+        "emotion": "Anger",
+        "frustration_level": "High",
+        "urgency": "Critical",
+        "escalated": true,
+        "timestamp": "2024-01-15T18:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-15T18:00:00",
+    "category": "Billing"
+  },
+  {
+    "conversation_id": "C011",
+    "customer_name": "Lakshmi Venkat",
+    "agent_name": "Sneha Patel",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Great service as always, thank you so much!",
+        "sentiment": "Positive",
+        "emotion": "Joy",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-16T09:00:00"
+      }
+    ],
+    "status": "Resolved",
+    "created_at": "2024-01-16T09:00:00",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C012",
+    "customer_name": "Kiran Reddy",
+    "agent_name": "Arjun Nair",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Why does it take so long to get a simple update? This is frustrating!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "Medium",
+        "urgency": "Normal",
+        "escalated": true,
+        "timestamp": "2024-01-16T10:00:00"
+      }
+    ],
+    "status": "Active",
+    "created_at": "2024-01-16T10:00:00",
+    "category": "Support"
+  },
+  {
+    "conversation_id": "C013",
+    "customer_name": "Pooja Desai",
+    "agent_name": "Mohan Das",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Please respond ASAP, my account is locked and I can't access anything!",
+        "sentiment": "Negative",
+        "emotion": "Urgency",
+        "frustration_level": "High",
+        "urgency": "Urgent",
+        "escalated": true,
+        "timestamp": "2024-01-16T11:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-16T11:00:00",
+    "category": "Account"
+  },
+  {
+    "conversation_id": "C014",
+    "customer_name": "Arjun Kapoor",
+    "agent_name": "Ravi Kumar",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Thank you for solving my issue so quickly! Excellent support!",
+        "sentiment": "Positive",
+        "emotion": "Gratitude",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-16T12:00:00"
+      }
+    ],
+    "status": "Resolved",
+    "created_at": "2024-01-16T12:00:00",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C015",
+    "customer_name": "Divya Menon",
+    "agent_name": "Sneha Patel",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "I have contacted you 5 times already! This is completely unacceptable behavior!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "High",
+        "urgency": "Urgent",
+        "escalated": true,
+        "timestamp": "2024-01-16T13:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-16T13:00:00",
+    "category": "Support"
+  },
+  {
+    "conversation_id": "C016",
+    "customer_name": "Sanjay Bhatt",
+    "agent_name": null,
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Is there an update on my case? I'm getting really frustrated with this delay.",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "Medium",
+        "urgency": "Normal",
+        "escalated": true,
+        "timestamp": "2024-01-16T14:00:00"
+      }
+    ],
+    "status": "Active",
+    "created_at": "2024-01-16T14:00:00",
+    "category": "Billing"
+  },
+  {
+    "conversation_id": "C017",
+    "customer_name": "Nisha Sharma",
+    "agent_name": "Arjun Nair",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "My payment failed but money got deducted, please fix this fast! I need this resolved NOW!",
+        "sentiment": "Negative",
+        "emotion": "Anxiety",
+        "frustration_level": "High",
+        "urgency": "Urgent",
+        "escalated": true,
+        "timestamp": "2024-01-16T15:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-16T15:00:00",
+    "category": "Billing"
+  },
+  {
+    "conversation_id": "C018",
+    "customer_name": "Manish Tiwari",
+    "agent_name": "Ravi Kumar",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "Thanks for the update, I'll wait for the resolution. Appreciate the prompt reply.",
+        "sentiment": "Neutral",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-16T16:00:00"
+      }
+    ],
+    "status": "Resolved",
+    "created_at": "2024-01-16T16:00:00",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C019",
+    "customer_name": "Geeta Pillai",
+    "agent_name": "Mohan Das",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "My device is completely broken and the warranty team isn't responding! HELP!",
+        "sentiment": "Negative",
+        "emotion": "Anger",
+        "frustration_level": "High",
+        "urgency": "Critical",
+        "escalated": true,
+        "timestamp": "2024-01-17T09:00:00"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2024-01-17T09:00:00",
+    "category": "Product"
+  },
+  {
+    "conversation_id": "C020",
+    "customer_name": "Rohit Jain",
+    "agent_name": "Sneha Patel",
+    "messages": [
+      {
+        "id": "M001",
+        "sender": "Customer",
+        "text": "I'm satisfied with the service provided. Keep it up!",
+        "sentiment": "Positive",
+        "emotion": "Satisfaction",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "timestamp": "2024-01-17T10:00:00"
+      }
+    ],
+    "status": "Resolved",
+    "created_at": "2024-01-17T10:00:00",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C021",
+    "customer_name": "Test User",
+    "agent_name": null,
+    "messages": [],
+    "status": "Active",
+    "created_at": "2026-07-13T16:37:58.574435",
+    "category": "Technical"
+  },
+  {
+    "conversation_id": "C022",
+    "customer_name": "Demo CustomerTest Customer",
+    "agent_name": null,
+    "messages": [
+      {
+        "sender": "Customer",
+        "text": "I have been waiting for 3 hours and no one is helping me!",
+        "sentiment": "Negative",
+        "emotion": "Mild Frustration",
+        "frustration_level": "Medium",
+        "urgency": "Urgent",
+        "escalated": true,
+        "ai_analysis": {
+          "frustration_level": 1,
+          "frustration_score": 0.5,
+          "urgency": 1,
+          "urgency_score": 0.75,
+          "sentiment": "Negative",
+          "emotion": "Mild Frustration",
+          "negative_prob": 1.0,
+          "positive_prob": 0.0,
+          "features": {
+            "caps_ratio": 0.02,
+            "exclamations": 1,
+            "has_profanity": false,
+            "urgent_words_found": [
+              "help"
+            ],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": true,
+          "escalation_priority": "HIGH",
+          "reason": "Urgent issue with elevated frustration",
+          "recommended_action": "Prioritize and assign to available agent",
+          "confidence": 0.62
+        },
+        "id": "M001",
+        "timestamp": "2026-07-13T16:46:08.252588"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2026-07-13T16:45:41.973313",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C023",
+    "customer_name": "Demo Customer",
+    "agent_name": null,
+    "messages": [
+      {
+        "sender": "Customer",
+        "text": "hello",
+        "sentiment": "Positive",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "ai_analysis": {
+          "frustration_level": 0,
+          "frustration_score": 0.25,
+          "urgency": 0,
+          "urgency_score": 0.0,
+          "sentiment": "Positive",
+          "emotion": "Calm",
+          "negative_prob": 0.0,
+          "positive_prob": 1.0,
+          "features": {
+            "caps_ratio": 0.0,
+            "exclamations": 0,
+            "has_profanity": true,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": false,
+          "escalation_priority": "LOW",
+          "reason": "Customer appears calm, standard handling",
+          "recommended_action": "Continue automated support",
+          "confidence": 0.75
+        },
+        "id": "M001",
+        "timestamp": "2026-07-17T06:59:45.231123"
+      }
+    ],
+    "status": "Active",
+    "created_at": "2026-07-17T06:59:42.335844",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C024",
+    "customer_name": "Test User",
+    "agent_name": null,
+    "messages": [
+      {
+        "sender": "Customer",
+        "text": "I am very frustrated! This is the 3rd time I am calling!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "High",
+        "urgency": "Normal",
+        "escalated": true,
+        "ai_analysis": {
+          "frustration_level": 2,
+          "frustration_score": 0.65,
+          "urgency": 0,
+          "urgency_score": 0.4,
+          "sentiment": "Negative",
+          "emotion": "Frustration",
+          "negative_prob": 1.0,
+          "positive_prob": 0.0,
+          "features": {
+            "caps_ratio": 0.07,
+            "exclamations": 2,
+            "has_profanity": false,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": true,
+          "escalation_priority": "HIGH",
+          "reason": "Customer showing high frustration",
+          "recommended_action": "Assign experienced human agent promptly",
+          "confidence": 0.65
+        },
+        "id": "M001",
+        "timestamp": "2026-07-17T07:46:13.059270"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2026-07-17T07:46:12.859469",
+    "category": "Billing"
+  },
+  {
+    "conversation_id": "C025",
+    "customer_name": "Demo CustomerTest Customer",
+    "agent_name": null,
+    "messages": [
+      {
+        "sender": "Customer",
+        "text": "I've been waiting for 2 hours, this is unacceptable!I am extremely frustrated! I want a refund now!",
+        "sentiment": "Negative",
+        "emotion": "Anger",
+        "frustration_level": "High",
+        "urgency": "Urgent",
+        "escalated": true,
+        "ai_analysis": {
+          "frustration_level": 2,
+          "frustration_score": 0.9,
+          "urgency": 1,
+          "urgency_score": 0.9,
+          "sentiment": "Negative",
+          "emotion": "Anger",
+          "negative_prob": 1.0,
+          "positive_prob": 0.0,
+          "features": {
+            "caps_ratio": 0.04,
+            "exclamations": 3,
+            "has_profanity": true,
+            "urgent_words_found": [
+              "now"
+            ],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": true,
+          "escalation_priority": "CRITICAL",
+          "reason": "High frustration combined with urgent request",
+          "recommended_action": "Immediately assign senior human agent",
+          "confidence": 1.0
+        },
+        "id": "M001",
+        "timestamp": "2026-07-17T08:18:38.635681"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2026-07-17T08:17:38.290782",
+    "category": "General"
+  },
+  {
+    "conversation_id": "C026",
+    "customer_name": "Final Test",
+    "agent_name": null,
+    "messages": [
+      {
+        "sender": "Customer",
+        "text": "I am furious! This problem has been going on for a week!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "High",
+        "urgency": "Normal",
+        "escalated": true,
+        "ai_analysis": {
+          "frustration_level": 2,
+          "frustration_score": 0.9,
+          "urgency": 0,
+          "urgency_score": 0.4,
+          "sentiment": "Negative",
+          "emotion": "Frustration",
+          "negative_prob": 0.999,
+          "positive_prob": 0.001,
+          "features": {
+            "caps_ratio": 0.05,
+            "exclamations": 2,
+            "has_profanity": true,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": true,
+          "escalation_priority": "HIGH",
+          "reason": "Customer showing high frustration",
+          "recommended_action": "Assign experienced human agent promptly",
+          "confidence": 0.9
+        },
+        "id": "M001",
+        "timestamp": "2026-07-17T08:20:25.495407"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2026-07-17T08:20:25.430601",
+    "category": "Technical"
+  },
+  {
+    "conversation_id": "C027",
+    "customer_name": "Demo Customer",
+    "agent_name": null,
+    "messages": [
+      {
+        "sender": "Customer",
+        "text": "hello world",
+        "sentiment": "Positive",
+        "emotion": "Calm",
+        "frustration_level": "Low",
+        "urgency": "Normal",
+        "escalated": false,
+        "ai_analysis": {
+          "frustration_level": 0,
+          "frustration_score": 0.25,
+          "urgency": 0,
+          "urgency_score": 0.0,
+          "sentiment": "Positive",
+          "emotion": "Calm",
+          "negative_prob": 0.0,
+          "positive_prob": 1.0,
+          "features": {
+            "caps_ratio": 0.0,
+            "exclamations": 0,
+            "has_profanity": true,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": false,
+          "escalation_priority": "LOW",
+          "reason": "Customer appears calm, standard handling",
+          "recommended_action": "Continue automated support",
+          "confidence": 0.75
+        },
+        "id": "M001",
+        "timestamp": "2026-07-17T11:20:07.360401"
+      },
+      {
+        "sender": "Customer",
+        "text": "Are you mad?",
+        "sentiment": "Negative",
+        "emotion": "Mild Frustration",
+        "frustration_level": "Medium",
+        "urgency": "Normal",
+        "escalated": false,
+        "ai_analysis": {
+          "frustration_level": 1,
+          "frustration_score": 0.498,
+          "urgency": 0,
+          "urgency_score": 0.399,
+          "sentiment": "Negative",
+          "emotion": "Mild Frustration",
+          "negative_prob": 0.996,
+          "positive_prob": 0.004,
+          "features": {
+            "caps_ratio": 0.11,
+            "exclamations": 0,
+            "has_profanity": false,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": false,
+          "escalation_priority": "MEDIUM",
+          "reason": "Mild frustration detected - monitoring",
+          "recommended_action": "Chatbot should show empathy and offer quick resolution",
+          "confidence": 0.5
+        },
+        "id": "M002",
+        "timestamp": "2026-07-17T11:20:17.999097"
+      },
+      {
+        "sender": "Customer",
+        "text": "How much time i have wait?",
+        "sentiment": "Negative",
+        "emotion": "Mild Frustration",
+        "frustration_level": "Medium",
+        "urgency": "Normal",
+        "escalated": false,
+        "ai_analysis": {
+          "frustration_level": 1,
+          "frustration_score": 0.498,
+          "urgency": 0,
+          "urgency_score": 0.398,
+          "sentiment": "Negative",
+          "emotion": "Mild Frustration",
+          "negative_prob": 0.996,
+          "positive_prob": 0.004,
+          "features": {
+            "caps_ratio": 0.05,
+            "exclamations": 0,
+            "has_profanity": false,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": false,
+          "escalation_priority": "MEDIUM",
+          "reason": "Mild frustration detected - monitoring",
+          "recommended_action": "Chatbot should show empathy and offer quick resolution",
+          "confidence": 0.5
+        },
+        "id": "M003",
+        "timestamp": "2026-07-17T11:20:31.867434"
+      },
+      {
+        "sender": "Customer",
+        "text": "i am very frustrated",
+        "sentiment": "Negative",
+        "emotion": "Mild Frustration",
+        "frustration_level": "Medium",
+        "urgency": "Normal",
+        "escalated": false,
+        "ai_analysis": {
+          "frustration_level": 1,
+          "frustration_score": 0.5,
+          "urgency": 0,
+          "urgency_score": 0.4,
+          "sentiment": "Negative",
+          "emotion": "Mild Frustration",
+          "negative_prob": 1.0,
+          "positive_prob": 0.0,
+          "features": {
+            "caps_ratio": 0.0,
+            "exclamations": 0,
+            "has_profanity": false,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": false,
+          "escalation_priority": "MEDIUM",
+          "reason": "Mild frustration detected - monitoring",
+          "recommended_action": "Chatbot should show empathy and offer quick resolution",
+          "confidence": 0.5
+        },
+        "id": "M004",
+        "timestamp": "2026-07-17T11:21:05.282337"
+      },
+      {
+        "sender": "Customer",
+        "text": "I am very frustrated! This is the 3rd time I am calling!",
+        "sentiment": "Negative",
+        "emotion": "Frustration",
+        "frustration_level": "High",
+        "urgency": "Normal",
+        "escalated": true,
+        "ai_analysis": {
+          "frustration_level": 2,
+          "frustration_score": 0.65,
+          "urgency": 0,
+          "urgency_score": 0.4,
+          "sentiment": "Negative",
+          "emotion": "Frustration",
+          "negative_prob": 1.0,
+          "positive_prob": 0.0,
+          "features": {
+            "caps_ratio": 0.07,
+            "exclamations": 2,
+            "has_profanity": false,
+            "urgent_words_found": [],
+            "repeated_chars": false,
+            "all_caps_words": 0
+          },
+          "escalate": true,
+          "escalation_priority": "HIGH",
+          "reason": "Customer showing high frustration",
+          "recommended_action": "Assign experienced human agent promptly",
+          "confidence": 0.65
+        },
+        "id": "M005",
+        "timestamp": "2026-07-17T11:21:58.224393"
+      }
+    ],
+    "status": "Escalated",
+    "created_at": "2026-07-17T11:20:01.008576",
+    "category": "General"
+  }
+]
